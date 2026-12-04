@@ -1,0 +1,151 @@
+<nav>
+    <ul class="menu">
+        <li><a href="/arrangementer" class="knap">Arrangementer</a></li>
+        <li><a href="/sortiment" class="knap">Sortiment</a></li>
+        <li><a href="/om-spati" class="knap">Om Späti</a></li>
+    </ul>
+    <button class="burger" aria-label="Menu" aria-expanded="false">
+        <span class="line"></span>
+        <span class="line"></span>
+        <span class="line"></span>
+    </button>
+</nav>
+
+
+<script>
+  // Vælg burger-ikonet, navigationen og menuen
+  const burger = document.querySelector(".burger");
+  const nav = document.querySelector("nav");
+  const menu = document.querySelector(".menu");
+
+  // Tilføj en event listener, der reagerer på klik på burger-ikonet
+  burger.addEventListener("click", burgerClick);
+
+  // Funktion, der bliver kaldt når burger-ikonet bliver klikket
+  function burgerClick() {
+    // Toggler (tilføjer eller fjerner) 'active' klassen på burger-ikonet
+    burger.classList.toggle("active");
+    // Toggler (tilføjer eller fjerner) 'active' klassen på navigationen (menuen)
+    nav.classList.toggle("active");
+    // Opdaterer aria-expanded så skærmlæsere ved om menuen er åben eller lukket
+    burger.setAttribute("aria-expanded", String(nav.classList.contains("active")));
+  }
+
+  // Tilføj en event listener, der reagerer på klik på menuen
+  menu.addEventListener("click", menuClick);
+
+  // Funktion, der bliver kaldt når menuen bliver klikket
+  function menuClick() {
+    // Fjerner 'active' klassen fra burger-ikonet (gør det til et normalt ikon)
+    burger.classList.remove("active");
+    // Fjerner 'active' klassen fra navigationen (lukker menuen)
+    nav.classList.remove("active");
+    // Opdaterer aria-expanded så skærmlæsere ved at menuen er lukket
+    burger.setAttribute("aria-expanded", "false");
+  }
+</script>
+
+<style>
+    /*** Navigation ***/
+
+    a {
+        color: var(--black);
+        text-decoration: none;
+        font-size: 20px;
+    }
+
+    /*** Burgermenu ***/
+
+    .burger {
+        display: block;
+        background: none;
+        border: none;
+        cursor: pointer;
+        width: 30px;
+        padding: 0;
+    }
+
+    .line {
+        display: block;
+        height: 3px;
+        background-color: var(--black);
+        margin-bottom: 5px;
+        transition: 0.2s;
+    }
+
+    .burger.active .line:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+
+    .burger.active .line:nth-child(2) {
+        opacity: 0;
+    }
+
+    .burger.active .line:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+
+    /*** Mobilmenu ***/
+
+    .menu {
+        display: none;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    nav.active .menu {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        position: absolute;
+        top: 100px;
+        left: 0;
+        width: 100%;
+        height: calc(100dvh - 100px);
+        background-color: var(--pink);
+        padding: 40px;
+        gap: 20px;
+        z-index: 10;
+    }
+
+    /*** Desktop ***/
+
+    @media screen and (min-width: 801px) {
+
+        /* Skjuler burgerikonet */
+        .burger {
+            display: none;
+        }
+
+        /* Viser menuen vandret */
+        .menu,
+        nav.active .menu {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            position: static;
+            width: auto;
+            height: auto;
+            background: none;
+            padding: 0;
+            gap: 40px;
+        }
+
+        /* Fjerner knap-look på menupunkterne */
+        .menu .knap {
+            background: none;
+            border: none;
+            box-shadow: none;
+            padding: 0;
+            text-transform: none;
+            letter-spacing: normal;
+            font-weight: 400;
+        }
+
+        /* Hover-effekt på menupunkterne */
+        a:hover {
+            color: var(--green);
+        }
+    }
+</style>
