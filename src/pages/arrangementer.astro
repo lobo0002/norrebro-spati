@@ -1,0 +1,31 @@
+---
+import EventCard from "../components/EventCard.astro";
+import Layout from "../layout/Layout.astro";
+
+const url = "https://vqpmpmbucptvmbziunou.supabase.co/rest/v1/events ";
+const key = "sb_publishable_U8ReTFFnLMgdhA6bDTzx1Q_yYPCZ7kW";
+
+const options = {
+  headers: {
+    apikey: key,
+  },
+};
+
+const supaRequest = await fetch(url, options);
+const supaData = await supaRequest.json();
+
+console.log("supaData", supaData);
+---
+
+<Layout>
+  <section class="grid_1-1-1">
+  {supaData.map((event) => (
+    <EventCard
+      title={event.title}
+      date={event.date}
+      time={event.time}
+      price={event.price}
+    />
+  ))}
+</section>
+</Layout>

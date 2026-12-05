@@ -1,15 +1,24 @@
+---
+const { title, date, time, price } = Astro.props;
+
+const formattedDate = new Date(date).toLocaleDateString("da-DK", {
+    day: "numeric",
+    month: "long"
+});
+---
+
 <article>
     <img src="/images/icons/logo.svg" alt="Logo">
-    <h3>Titel på arrangement</h3>
-    <p>Dato</p>
-    <p>Tidspunkt</p>
-    <p>Pris</p>
+    <h3>{title}</h3>
+    <p>{formattedDate} {time && `kl. ${time}`}</p>
+    <p>{price}</p>
     <a href="#">Læs mere</a>
 </article>
 
+
 <style>
     article {
-    max-width: 350px;
+    max-width: 250px;
     margin: 0 auto;
     width: 100%;
 }
@@ -23,12 +32,13 @@ img {
 }
 
 h3 {
-    font-size: 20px;
+    font-size: 17px;
     margin: 20px 0 0;
 }
 
 p {
     margin: 0;
+    font-size: 17px;
 }
 
 a {
@@ -38,7 +48,7 @@ a {
 
 @media (min-width: 800px) {
     h3 {
-        font-size: 22px;
+        font-size: 17px;
     }
 
     a {
