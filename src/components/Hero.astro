@@ -1,0 +1,72 @@
+<section class="hero">
+    <h1>Nørrebro Späti</h1>
+    <img src="/images/photos/hero.webp" alt="Facaden på Nørrebro Späti">
+    <div class="box åbningstid">
+        <p><strong>Åbningstider</strong></p>
+        <p>Tirsdag til torsdag XX-XX<br>Lørdag og søndag XX-XX<br>Lukket om mandagen</p>
+    </div>
+    <div class="box adresse">
+        <p><strong>Adresse</strong></p>
+        <p>Vedbækgade 4, Nørrebro</p>
+    </div>
+</section>
+
+<style>
+    .hero {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    }
+
+    img {
+    width: 75%;
+    margin: 0 auto;
+    display: block;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: 50% 20%;
+    border: 2px solid var(--black);
+    }
+
+    h1 {
+    margin-bottom: -20px;
+      
+    }
+
+    .box p {
+    font-size: 12px;
+    }
+
+    .åbningstid {
+    position: absolute;
+    bottom: 15%;
+    left: 15px;
+    transform: rotate(-10deg);
+    }
+
+    .adresse {
+    position: absolute;
+    top: 45%;
+    right: 15px;
+    transform: rotate(10deg);
+    }
+
+/*** Desktop ***/
+
+@media (min-width: 800px) {
+    .box p {
+    font-size: 16px;
+    }
+
+    .åbningstid {
+    left: 0;
+    }
+
+    .adresse {
+    top: 50%;
+    right: 0;
+    }
+}
+
+</style>

@@ -1,0 +1,48 @@
+<article>
+    <img src="/images/icons/logo.svg" alt="Logo">
+    <h3>Titel på arrangement</h3>
+    <p>Dato</p>
+    <p>Tidspunkt</p>
+    <p>Pris</p>
+    <a href="#">Læs mere</a>
+</article>
+
+<style>
+    article {
+    max-width: 350px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border: 2px solid var(--black);
+    border-radius: 15px;
+}
+
+h3 {
+    font-size: 20px;
+    margin: 20px 0 0;
+}
+
+p {
+    margin: 0;
+}
+
+a {
+    color: var(--black);
+    font-size: 16px;
+}
+
+@media (min-width: 800px) {
+    h3 {
+        font-size: 22px;
+    }
+
+    a {
+        font-size: 20px;
+    }
+}
+</style>

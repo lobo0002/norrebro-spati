@@ -1,7 +1,33 @@
 ---
 import Layout from "../layout/Layout.astro";
+import Hero from "../components/Hero.astro";
+import EventCard from "../components/EventCard.astro";
 ---
 
 <Layout title="Nørrebro Späti">
-    <h1>Nørrebro Späti</h1>
+    <Hero/>
+
+	<p>Vi er kiosk, bar og kulturelt mødested med kolde øl, lokale udgivelser, livemusik, drag bingo og alt derimellem.
+	<br><br>Du kommer bare som du er!</p>
+
+	<section>
+		<div>
+		<h2>Hvad sker der?</h2>
+		<a href="/arrangementer">Se kommende arrangementer</a>
+		</div>
+	
+	 	<div class="grid_1-1-1">
+			<EventCard/>
+			<EventCard/>
+			<EventCard/>
+		</div>
+	</section>
+
 </Layout>
+
+<style>
+	p {
+		text-align: center;
+		padding: 0 30px;
+	}
+</style>
