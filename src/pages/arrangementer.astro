@@ -2,7 +2,7 @@
 import EventCard from "../components/EventCard.astro";
 import Layout from "../layout/Layout.astro";
 
-const url = "https://vqpmpmbucptvmbziunou.supabase.co/rest/v1/events ";
+const url = "https://vqpmpmbucptvmbziunou.supabase.co/rest/v1/events";
 const key = "sb_publishable_U8ReTFFnLMgdhA6bDTzx1Q_yYPCZ7kW";
 
 const options = {
@@ -18,14 +18,55 @@ console.log("supaData", supaData);
 ---
 
 <Layout>
+<h1>Arrangementer på Späti</h1>    
+
+<div class="filtre">
+    <button class="knap active" data-category="Alle">Alle</button>
+    <button class="knap" data-category="Musik">Musik</button>
+    <button class="knap" data-category="Fest">Fest</button>
+    <button class="knap" data-category="Litteratur">Litteratur</button>
+    <button class="knap" data-category="Quiz">Quiz</button>
+</div>
+
+
   <section class="grid_1-1-1">
   {supaData.map((event) => (
     <EventCard
-      title={event.title}
-      date={event.date}
-      time={event.time}
-      price={event.price}
+    title={event.title}
+    date={event.date}
+    time={event.time}
+    price={event.price}
+    image={event.image}
+    category={event.category}
     />
   ))}
 </section>
 </Layout>
+
+<style>
+    h1 {
+        margin-bottom: 100px;
+    }
+</style>
+
+<script>
+    const buttons = document.querySelectorAll(".filtre button");
+    const events = document.querySelectorAll("article[data-category]");
+
+    buttons.forEach((button) => {
+        button.addEventListener("click", () => {
+            const category = button.getAttribute("data-category");
+
+            buttons.forEach((btn) => btn.classList.remove("active"));
+            button.classList.add("active");
+
+            events.forEach((event) => {
+                if (category === "Alle" || event.getAttribute("data-category") === category) {
+                    event.removeAttribute("hidden");
+                } else {
+                    event.setAttribute("hidden", "");
+                }
+            });
+        });
+    });
+</script>

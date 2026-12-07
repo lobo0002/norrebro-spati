@@ -1,5 +1,5 @@
 ---
-const { title, date, time, price } = Astro.props;
+const { title, date, time, price, image, category } = Astro.props;
 
 const formattedDate = new Date(date).toLocaleDateString("da-DK", {
     day: "numeric",
@@ -7,8 +7,8 @@ const formattedDate = new Date(date).toLocaleDateString("da-DK", {
 });
 ---
 
-<article>
-    <img src="/images/icons/logo.svg" alt="Logo">
+<article data-category={category}>
+    <img src={image} alt={title}>
     <h3>{title}</h3>
     <p>{formattedDate} {time && `kl. ${time}`}</p>
     <p>{price}</p>
