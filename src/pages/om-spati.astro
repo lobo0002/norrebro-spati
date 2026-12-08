@@ -1,4 +1,98 @@
-!
+---
+import Layout from "../layout/Layout.astro"
+---
+
+<Layout title="Om Späti | Nørrebro Späti">
+    <h1>Hvad er Späti?</h1>
+    <section class="om_spati">
+        <img src="public/images/photos/testtest.jpg" alt="test">
+
+        <div class="box berlin">
+            <p><strong>En lille bid af Berlin midt på Nørrebro</strong></p>
+            <p>Inspireret af de klassiske berlinske Spätis har vi skabt et sted, hvor kiosk og bar smelter sammen. Her kan du købe en kold øl med på farten eller slå dig ned med vennerne.</p>
+        </div>
+
+        <div class="box kultur">
+            <p><strong>Plads til lidt af hvert</strong></p>
+            <p>Livemusik, drag bingo, udgivelser og spontane aftener. Späti er et uformelt mødested med plads til kultur og fællesskab.</p>
+        </div>
+
+        <div class="box kiosk">
+            <p><strong>Mere end en kiosk</strong></p>
+            <p>Vi har en forkærlighed for det lokale og uafhængige. Hos os finder du alt fra lokale og tyske drikkevarer til bøger, musik og merch fra lokale kreative aktører.</p>
+        </div>
+    </section>
+</Layout>
+
+<style>
+    .om_spati {
+    display: grid;
+    gap: 40px;
+    max-width: 900px;
+    margin: 0 auto 60px;
+    }
+
+    img {
+        width: 100%;
+        border: 2px solid var(--black);
+        border-radius: 15px;
+    }
+
+    .box {
+        text-align: center;
+        padding: 20px;
+    }   
+
+    .berlin {
+    transform: rotate(-4deg);
+    }
+
+    .kultur {
+        transform: rotate(4deg);
+    }
+
+    .kiosk {
+        transform: rotate(-3deg);
+    }
 
 
-<Layout title="Om os | Nørrebro Späti"></Layout>
+@media (min-width: 800px) {
+    .om_spati {
+        position: relative;
+        max-width: 900px;
+        margin: 80px auto 120px;
+    }
+
+    img {
+        width: 70%;
+        margin: 0 auto;
+    }
+
+    .box {
+        position: absolute;
+        max-width: 320px;
+    }
+
+    .box p {
+        font-size: 16px;
+    }
+
+    .berlin {
+        top: 40;
+        left: -20;
+        transform: rotate(-10deg);
+    }
+
+    .kultur {
+        top: 15%;
+        right: -40;
+        transform: rotate(12deg);
+    }
+
+    .kiosk {
+        bottom: -90px;
+        left: 35%;
+        transform: rotate(6deg);
+    }
+}
+</style>
