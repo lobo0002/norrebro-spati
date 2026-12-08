@@ -1,5 +1,5 @@
 ---
-const { title, date, time, price, image, category } = Astro.props;
+const { title, date, time, price, image, category, slug } = Astro.props;
 
 const formattedDate = new Date(date).toLocaleDateString("da-DK", {
     day: "numeric",
@@ -8,32 +8,45 @@ const formattedDate = new Date(date).toLocaleDateString("da-DK", {
 ---
 
 <article data-category={category}>
-    <img src={image} alt={title}>
+    <a href={`/arrangementer/${slug}`}>
     <h3>{title}</h3>
     <p>{formattedDate} {time && `kl. ${time}`}</p>
     <p>{price}</p>
-    <a href="#">Læs mere</a>
+    <img src={image} alt={title}>
+    </a>
 </article>
 
 
 <style>
-    article {
-    max-width: 250px;
+article {
+    max-width: 320px;
     margin: 0 auto;
     width: 100%;
+    border: 2px solid var(--black);
+    border-radius: 15px;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+    background-color: var(--pink);
+}
+
+article:hover, 
+article:active,
+article:focus-within {
+    box-shadow: 4px 4px var(--black);
+    transform: scale(1.03);
 }
 
 img {
     width: 100%;
     aspect-ratio: 1 / 1;
     object-fit: cover;
+    object-position: top;
+    margin-top: 15px;
     border: 2px solid var(--black);
-    border-radius: 15px;
 }
 
 h3 {
     font-size: 17px;
-    margin: 20px 0 0;
+    margin: 0;
 }
 
 p {
@@ -42,8 +55,11 @@ p {
 }
 
 a {
+    display: block;
     color: var(--black);
-    font-size: 16px;
+    text-decoration: none;
+    padding: 20;
+    height: 100%;
 }
 
 @media (min-width: 800px) {

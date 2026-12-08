@@ -45,6 +45,12 @@
   cursor: pointer;
 }
 
+.knap:hover,
+.knap:active,
+.knap:focus-within {
+  transform: scale(1.03);
+}
+
 .box {
   background-color: var(--beige);
   border: 1px solid var(--black);
@@ -62,7 +68,9 @@ body {
 }
 
 main {
-  margin: 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
 }
 
 h1 {
@@ -100,12 +108,21 @@ img {
   }
 
   p {
-    font-size: 20px;
+    font-size: 18px;
   }
 
   .grid_1-1-1 {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 0px;
+    gap: 30px;
+    max-width: 1020px;
+    margin: 0 auto;
+  }
+
+  .grid_1-1 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    align-items: center;
   }
 }

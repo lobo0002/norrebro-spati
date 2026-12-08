@@ -3,7 +3,7 @@ import Layout from "../layout/Layout.astro";
 import Hero from "../components/Hero.astro";
 import EventCard from "../components/EventCard.astro";
 
-const url = "https://vqpmpmbucptvmbziunou.supabase.co/rest/v1/events ";
+const url = "https://vqpmpmbucptvmbziunou.supabase.co/rest/v1/events?order=date.desc";
 const key = "sb_publishable_U8ReTFFnLMgdhA6bDTzx1Q_yYPCZ7kW";
 
 const options = {
@@ -22,10 +22,10 @@ const supaData = await supaRequest.json();
 	<p>Vi er kiosk, bar og kulturelt mødested med kolde øl, lokale udgivelser, livemusik, drag bingo og alt derimellem.
 	<br><br>Du kommer bare som du er!</p>
 
-	<section>
-		<div>
-		<h2>Hvad sker der?</h2>
-		<a href="/arrangementer">Se kommende arrangementer</a>
+	<section class="event_section">
+		<div class="event_header">
+			<h2>Hvad sker der?</h2>
+			<a href="/arrangementer" class="knap">Se alle arrangementer</a>
 		</div>
 	
 	 	<div class="grid_1-1-1">
@@ -36,6 +36,7 @@ const supaData = await supaRequest.json();
       		time={event.time}
       		price={event.price}
 			image={event.image}
+			slug={event.slug}
    			/>
   		))}	
 		</div>
@@ -48,4 +49,39 @@ const supaData = await supaRequest.json();
 		text-align: center;
 		padding: 0 30px;
 	}
+
+	.event_section {
+		margin: 20px auto;
+		padding: 20px;
+	}
+
+	.event_header {
+		text-align: center;
+		margin-bottom: 30px;
+	}
+
+	h2 {
+		font-size: 30px;
+		margin-bottom: 20px;
+	}
+
+@media (min-width: 800px) {
+	.event_section {
+		padding: 60px;
+		margin: 100px auto;
+	}
+
+    .event_header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+		margin: 0 auto 40px;
+		max-width: 1020px;
+    }
+
+	h2 {
+		font-size: 45px;
+		margin: 0;
+	}
+}
 </style>

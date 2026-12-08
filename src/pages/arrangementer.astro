@@ -2,7 +2,7 @@
 import EventCard from "../components/EventCard.astro";
 import Layout from "../layout/Layout.astro";
 
-const url = "https://vqpmpmbucptvmbziunou.supabase.co/rest/v1/events";
+const url = "https://vqpmpmbucptvmbziunou.supabase.co/rest/v1/events?order=date.desc";
 const key = "sb_publishable_U8ReTFFnLMgdhA6bDTzx1Q_yYPCZ7kW";
 
 const options = {
@@ -17,7 +17,7 @@ const supaData = await supaRequest.json();
 console.log("supaData", supaData);
 ---
 
-<Layout>
+<Layout title="Arrangementer | Nørrebro Späti">
 <h1>Arrangementer på Späti</h1>    
 
 <div class="filtre">
@@ -26,6 +26,7 @@ console.log("supaData", supaData);
     <button class="knap" data-category="Fest">Fest</button>
     <button class="knap" data-category="Litteratur">Litteratur</button>
     <button class="knap" data-category="Quiz">Quiz</button>
+    <button class="knap" data-category="Andet">Andet</button>
 </div>
 
 
@@ -38,15 +39,39 @@ console.log("supaData", supaData);
     price={event.price}
     image={event.image}
     category={event.category}
+    slug={event.slug}
     />
   ))}
 </section>
 </Layout>
 
 <style>
+    
     h1 {
         margin-bottom: 100px;
     }
+
+    .filtre {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 30px;
+    }
+
+    .filtre button {
+        background-color: var(--beige);
+    }
+
+    .filtre button.active {
+        background-color: var(--green);
+    }
+
+    button:hover, 
+    button:active,
+    button:focus-within {
+    transform: scale(1.03);
+
 </style>
 
 <script>

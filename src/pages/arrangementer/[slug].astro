@@ -1,0 +1,99 @@
+---
+import Layout from "../../layout/Layout.astro";
+
+export async function getStaticPaths() {
+const url = "https://vqpmpmbucptvmbziunou.supabase.co/rest/v1/events";
+const key = "sb_publishable_U8ReTFFnLMgdhA6bDTzx1Q_yYPCZ7kW";
+
+const options = {
+  headers: {
+    apikey: key,
+  },
+};
+
+const supaRequest = await fetch(url, options);
+const supaData = await supaRequest.json();
+
+return supaData.map((event) => {
+    return {
+        params: { slug: event.slug },
+        props: { event: event },
+    } 
+});
+}
+
+const { event } = Astro.props;
+
+const formattedDate = new Date(event.date).toLocaleDateString("da-DK", {
+    day: "numeric",
+    month: "long"
+});
+---
+
+<Layout title={`${event.title} | Nørrebro Späti`}>
+
+    <a href="/arrangementer" class="knap tilbage">← Tilbage til alle arrangementer</a>
+
+    <section class="grid_1-1">
+        <img src={event.image} alt={event.title}>
+
+        <div>
+            <h1>{event.title}</h1>
+            <strong>
+            <p>{formattedDate}</p>
+            <p>{event.time && `Klokken ${event.time}`}</p>
+            <p>{event.price}</p>
+            </strong>
+            <p class="event_description">{event.description}</p>
+            {event.ticket_url && (
+                <a href={event.ticket_url} class="knap" target="_blank" rel="noopener noreferrer">
+                    Køb billet
+                 </a>
+            )}
+        </div>
+    </section>
+</Layout>
+
+<style>
+    h1 {
+    font-size: 30px;
+    letter-spacing: -1px;
+    text-align: left;
+    margin-bottom: 30px;
+    text-shadow: 3px 3px var(--black);
+    -webkit-text-stroke: 1px var(--black);
+    transform: none;
+    }   
+
+    img {
+        width: 100%;
+        border: 2px solid var(--black);
+    }
+    
+
+    .event_description {
+        white-space: pre-line;
+        margin-top: 10px;
+        margin-bottom: 30px;
+        line-height: 1.4;
+    }
+
+    .tilbage {
+        margin-bottom: 40px;
+    }
+
+@media (min-width: 800px) {
+    h1 {
+    font-size: 40px;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+    .grid_1-1 {
+        gap: 60px;
+        max-width: 1000px;
+        margin: 0 auto;
+        align-items: start;
+    }
+}
+</style>
