@@ -36,12 +36,13 @@
   border: 1px solid var(--black);
   border-radius: 30px;
   box-shadow: 3px 3px var(--black);
-  padding: 8px 22px;
+  padding: 8px 15px;
   text-transform: uppercase;
   text-decoration: none;
   font-family: "Sour Gummy", sans-serif;
   font-weight: 600;
-  letter-spacing: 2px;
+  font-size: 12px;
+  letter-spacing: 1px;
 }
 
 .knap:hover,
@@ -82,13 +83,13 @@ main {
 h1 {
   font-family: "Archivo Black", sans-serif;
   font-weight: 400;
-  font-size: 50px;
+  font-size: 36px;
   color: var(--white);
   text-transform: uppercase;
   text-shadow: 4px 4px var(--black);
   transform: skewY(-8deg);
   -webkit-text-stroke: 1px var(--black);
-  letter-spacing: -5px;
+  letter-spacing: -2px;
   text-align: center;
   margin-top: 10px;
 }
@@ -103,11 +104,17 @@ img {
   height: auto;
 }
 
+.grid_1-1-1 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 25px;
+}
+
 /*** Desktop ***/
 
 @media (min-width: 800px) {
   h1 {
-    font-size: 85px;
+    font-size: 75px;
     -webkit-text-stroke: 2px var(--black);
     text-shadow: 6px 6px var(--black);
     letter-spacing: -8px;
@@ -130,5 +137,11 @@ img {
     grid-template-columns: repeat(2, 1fr);
     gap: 20px;
     align-items: center;
+  }
+
+  .knap {
+    padding: 8px 22px;
+    font-size: 14px;
+    letter-spacing: 2px;
   }
 }

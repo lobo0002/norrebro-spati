@@ -7,19 +7,22 @@ const formattedDate = new Date(date).toLocaleDateString("da-DK", {
 });
 ---
 
-<article data-category={category}>
+<article data-category={category} data-date={date}>
     <a href={`/arrangementer/${slug}`}>
     <h3>{title}</h3>
     <p>{formattedDate} {time && `kl. ${time}`}</p>
     <p>{price}</p>
-    <img src={image} alt={title}>
+    <div class="event_image">
+        <img src={image} alt={title}>
+        <span class="afholdt" hidden>Afholdt</span>
+    </div>
     </a>
 </article>
 
 
 <style>
 article {
-    max-width: 320px;
+    max-width: 370px;
     margin: 0 auto;
     width: 100%;
     border: 2px solid var(--black);
@@ -62,6 +65,24 @@ a {
     height: 100%;
 }
 
+.event_image {
+    position: relative;
+}
+
+.afholdt {
+    position: absolute;
+    top: 25px;
+    right: 10px;
+    background-color: var(--beige);
+    color: var(--black);
+    border: 2px solid var(--black);
+    padding: 5px 12px;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    transform: rotate(5deg);
+}
+
 @media (min-width: 800px) {
     h3 {
         font-size: 17px;
@@ -70,5 +91,25 @@ a {
     a {
         font-size: 20px;
     }
+
+    article {
+
+        width: 100%;
+    }
 }
 </style>
+
+<script>
+    const today = new Date ();
+    today.setHours(0, 0, 0, 0);
+
+    const events = document.querySelectorAll("article[data-date]");
+
+    events.forEach((event) => {
+        const eventDate = new Date(event.getAttribute("data-date") + "T00:00:00");
+
+        if (eventDate < today) {
+            event.querySelector(".afholdt")?.removeAttribute("hidden");
+        }
+    });
+</script>

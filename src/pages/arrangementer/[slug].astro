@@ -32,10 +32,13 @@ const formattedDate = new Date(event.date).toLocaleDateString("da-DK", {
 
 <Layout title={`${event.title} | Nørrebro Späti`}>
 
-    <a href="/arrangementer" class="knap tilbage">← Tilbage til alle arrangementer</a>
-
+    <div class="event_container">
+    <a href="/arrangementer" class="knap tilbage">← Alle arrangementer</a>
     <section class="grid_1-1">
+        <div class="event_billede" data-date={event.date}>
         <img src={event.image} alt={event.title}>
+        <span class="afholdt" hidden>Afholdt</span>
+        </div>
 
         <div>
             <h1>{event.title}</h1>
@@ -52,6 +55,7 @@ const formattedDate = new Date(event.date).toLocaleDateString("da-DK", {
             )}
         </div>
     </section>
+    </div>
 </Layout>
 
 <style>
@@ -79,8 +83,35 @@ const formattedDate = new Date(event.date).toLocaleDateString("da-DK", {
     }
 
     .tilbage {
-        margin-bottom: 40px;
+        margin-bottom: 30px;
+        font-size: 12px;
+        padding: 6px 16px;
     }
+
+    .event_container {
+        width: 100%;
+        max-width: 1000px;
+        margin: 0 auto;
+        margin-top: 20px;
+    }
+
+    .event_billede {
+        position: relative;
+    }
+
+    .afholdt {
+    position: absolute;
+    top: 25px;
+    right: 20px;
+    background-color: var(--beige);
+    color: var(--black);
+    border: 2px solid var(--black);
+    padding: 10px 22px;
+    font-size: 16px;
+    font-weight: 600;
+    text-transform: uppercase;
+    transform: rotate(5deg);
+}
 
 @media (min-width: 800px) {
     h1 {
@@ -91,9 +122,23 @@ const formattedDate = new Date(event.date).toLocaleDateString("da-DK", {
 
     .grid_1-1 {
         gap: 60px;
-        max-width: 1000px;
-        margin: 0 auto;
         align-items: start;
+    }
+
+    .event_container {
+        margin-top: 50px;
     }
 }
 </style>
+
+<script>
+    const today = new Date ();
+    today.setHours(0, 0, 0, 0);
+
+    const event = document.querySelector(".event_billede");
+    const eventDate = new Date(event.getAttribute("data-date") + "T00:00:00");
+
+    if (eventDate < today) {
+        event.querySelector(".afholdt")?.removeAttribute("hidden");
+    }
+</script>

@@ -17,10 +17,16 @@ import BurgerMenu from "./Navigation.astro";
         justify-content: space-between;
         align-items: center;
         padding: 20px;
+        position: relative;
+        z-index: 100;
     }
 
     header img {
         width: 80px;
+    }
+
+    header:has(:global(nav.active)) {
+        background-color: var(--pink);
     }
 
 /*** Desktop ***/
@@ -36,5 +42,11 @@ import BurgerMenu from "./Navigation.astro";
         header img {
             width: 120px;
         }
+
+        img:hover {
+            transform: scale(1.03);
+        }
+
+
     }
 </style>

@@ -4,45 +4,24 @@
         <li><a href="/sortiment" class="knap">Sortiment</a></li>
         <li><a href="/om-spati" class="knap">Om Späti</a></li>
     </ul>
-    <button class="burger" aria-label="Menu" aria-expanded="false">
-        <span class="line"></span>
-        <span class="line"></span>
-        <span class="line"></span>
-    </button>
+    <button class="burger" aria-expanded="false">MENU</button>
 </nav>
 
 
 <script>
-  // Vælg burger-ikonet, navigationen og menuen
   const burger = document.querySelector(".burger");
   const nav = document.querySelector("nav");
-  const menu = document.querySelector(".menu");
 
-  // Tilføj en event listener, der reagerer på klik på burger-ikonet
   burger.addEventListener("click", burgerClick);
 
-  // Funktion, der bliver kaldt når burger-ikonet bliver klikket
   function burgerClick() {
-    // Toggler (tilføjer eller fjerner) 'active' klassen på burger-ikonet
     burger.classList.toggle("active");
-    // Toggler (tilføjer eller fjerner) 'active' klassen på navigationen (menuen)
     nav.classList.toggle("active");
-    // Opdaterer aria-expanded så skærmlæsere ved om menuen er åben eller lukket
     burger.setAttribute("aria-expanded", String(nav.classList.contains("active")));
+    burger.textContent = nav.classList.contains("active") ? "LUK" : "MENU";
   }
 
-  // Tilføj en event listener, der reagerer på klik på menuen
-  menu.addEventListener("click", menuClick);
 
-  // Funktion, der bliver kaldt når menuen bliver klikket
-  function menuClick() {
-    // Fjerner 'active' klassen fra burger-ikonet (gør det til et normalt ikon)
-    burger.classList.remove("active");
-    // Fjerner 'active' klassen fra navigationen (lukker menuen)
-    nav.classList.remove("active");
-    // Opdaterer aria-expanded så skærmlæsere ved at menuen er lukket
-    burger.setAttribute("aria-expanded", "false");
-  }
 </script>
 
 <style>
@@ -60,29 +39,11 @@
         display: block;
         background: none;
         border: none;
-        cursor: pointer;
-        width: 30px;
         padding: 0;
-    }
-
-    .line {
-        display: block;
-        height: 3px;
-        background-color: var(--black);
-        margin-bottom: 5px;
-        transition: 0.2s;
-    }
-
-    .burger.active .line:nth-child(1) {
-        transform: translateY(8px) rotate(45deg);
-    }
-
-    .burger.active .line:nth-child(2) {
-        opacity: 0;
-    }
-
-    .burger.active .line:nth-child(3) {
-        transform: translateY(-8px) rotate(-45deg);
+        font-family: "Sour Gummy", sans-serif;
+        font-size: 22px;
+        font-weight: 500;
+        color: var(--white);
     }
 
     /*** Mobilmenu ***/
@@ -99,10 +60,10 @@
         flex-direction: column;
         align-items: flex-start;
         position: absolute;
-        top: 100px;
+        top: 100%;
         left: 0;
         width: 100%;
-        height: calc(100dvh - 100px);
+        height: 100dvh;
         background-color: var(--pink);
         padding: 40px;
         gap: 20px;
@@ -141,6 +102,8 @@
             text-transform: none;
             letter-spacing: normal;
             font-weight: 400;
+            color: var(--white);
+
         }
 
         /* Hover-effekt på menupunkterne */

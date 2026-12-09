@@ -46,17 +46,13 @@ console.log("supaData", supaData);
 </Layout>
 
 <style>
-
-    h1 {
-        margin-bottom: 100px;
-    }
-
     .filtre {
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
-        gap: 10px;
+        gap: 5px;
         margin-bottom: 30px;
+        margin-top: 30px;
     }
 
     .filtre button {
@@ -71,6 +67,16 @@ console.log("supaData", supaData);
     button:active,
     button:focus-within {
     transform: scale(1.03);
+    }
+
+
+
+@media (min-width: 800px) {
+    .filtre {
+        gap: 10px;
+        margin-top: 60px;
+    }
+}
 
 </style>
 

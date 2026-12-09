@@ -25,7 +25,7 @@ const supaData = await supaRequest.json();
 	<section class="event_section">
 		<div class="event_header">
 			<h2>Hvad sker der?</h2>
-			<a href="/arrangementer" class="knap">Se alle arrangementer</a>
+			<a href="/arrangementer" class="knap">Alle arrangementer →</a>
 		</div>
 	
 	 	<div class="grid_1-1-1">
@@ -47,28 +47,30 @@ const supaData = await supaRequest.json();
 <style>
 	p {
 		text-align: center;
-		padding: 0 30px;
 	}
 
 	.event_section {
-		margin: 20px auto;
-		padding: 20px;
+		margin: 40px auto;
+		padding: 0;
 	}
 
 	.event_header {
-		text-align: center;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 10px;
 		margin-bottom: 30px;
 	}
 
 	h2 {
-		font-size: 30px;
-		margin-bottom: 20px;
+		font-size: 22px;
+		margin-bottom: 0;
 	}
 
 @media (min-width: 800px) {
 	.event_section {
-		padding: 60px;
-		margin: 100px auto;
+		padding: 40px;
+		margin: 20px auto;
 	}
 
     .event_header {
@@ -82,6 +84,10 @@ const supaData = await supaRequest.json();
 	h2 {
 		font-size: 45px;
 		margin: 0;
+	}
+
+	p {
+		margin-top: 20px;
 	}
 }
 </style>
