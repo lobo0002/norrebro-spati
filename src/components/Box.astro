@@ -1,0 +1,28 @@
+---
+const { title, text, class: className } = Astro.props;
+---
+
+<div class={`box ${className}`} >
+    <img class="tegnestift" src="/images/icons/tegnestift.svg" alt="">
+    <p><strong>{title}</strong></p>
+    <p>{text}</p>
+</div>
+
+<style>
+    .box {
+        position: relative;
+    }
+
+    .tegnestift {
+        position: absolute;
+        width: 25px;
+        top: -12px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 1;
+    }
+
+    p {
+        white-space: pre-line;
+    }
+</style>

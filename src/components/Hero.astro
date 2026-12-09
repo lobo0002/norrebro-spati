@@ -1,14 +1,23 @@
+---
+import Box from "./Box.astro"
+---
+
 <section class="hero">
     <h1>Nørrebro Späti</h1>
     <img src="/images/photos/hero.webp" alt="Facaden på Nørrebro Späti">
-    <div class="box åbningstid">
-        <p><strong>Åbningstider</strong></p>
-        <p>Tirsdag til torsdag XX-XX<br>Lørdag og søndag XX-XX<br>Lukket om mandagen</p>
-    </div>
-    <div class="box adresse">
-        <p><strong>Adresse</strong></p>
-        <p>Vedbækgade 4, Nørrebro</p>
-    </div>
+    
+    <Box
+    title="Åbningstider"
+    text="Tirsdag til torsdag XX-XX\nLørdag og søndag XX-XX\nLukket om mandagen"
+    class="åbningstid"
+    />
+
+    <Box
+    title="Adresse"
+    text="Vedbækgade 4, Nørrebr0"
+    class="adresse"
+    />
+
 </section>
 
 <style>
@@ -34,18 +43,18 @@
       
     }
 
-    .box p {
+    .hero :global(.box p) {
     font-size: 12px;
     }
 
-    .åbningstid {
+    .hero :global(.åbningstid) {
     position: absolute;
     bottom: 15%;
     left: 15px;
     transform: rotate(-10deg);
     }
 
-    .adresse {
+    .hero :global(.adresse) {
     position: absolute;
     top: 45%;
     right: 15px;
@@ -55,15 +64,15 @@
 /*** Desktop ***/
 
 @media (min-width: 800px) {
-    .box p {
+    .hero :global(.box p) {
     font-size: 16px;
     }
 
-    .åbningstid {
+    .hero :global(.åbningstid) {
     left: 0;
     }
 
-    .adresse {
+    .hero :global(.adresse) {
     top: 50%;
     right: 0;
     }
