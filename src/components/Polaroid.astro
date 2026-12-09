@@ -1,0 +1,56 @@
+---
+const { image, alt, class: className, caption } = Astro.props;
+---
+
+<div class={`foto ${className}`}>
+    <img src={image} alt={alt}>
+    <img class="tegnestift" src="/images/icons/tegnestift.svg" alt="">
+    {caption && (
+        <img class="håndskrevet_tekst" src={caption} alt="">
+    )}
+</div>
+
+<style>
+.foto {
+    position: relative;
+    width: 90%;
+    border: 6px solid var(--white);
+    border-bottom: 30px solid var(--white);
+    box-shadow: 4px 4px var(--black);
+    justify-self: center;
+    align-self: center;
+}
+
+.foto > img:first-child {
+    width: 100%;
+    display: block;
+}
+
+.tegnestift {
+    position: absolute;
+    width: 25px;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+}
+
+.håndskrevet_tekst {
+    position: absolute;
+    width: 65%;
+    bottom: -24px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+@media (min-width: 800px) {
+    .foto {
+        border: 10px solid var(--white);
+        border-bottom: 40px solid var(--white);
+    }
+
+    .håndskrevet_tekst {
+        bottom: -32px;
+    }
+}
+</style>
