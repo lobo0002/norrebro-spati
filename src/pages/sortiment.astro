@@ -7,72 +7,116 @@ import Layout from "../layout/Layout.astro"
 <h1>Sortiment på Späti</h1>
 
 <div class="sortiment">
-    <img class="sortiment_img" src="/images/test.jpg" alt="test">
+    <img class="drikkevarer" src="/images/photos/drikkevarer.webp" alt="Spätis udvalg af drikkevarer">
     <img class="stjerne" src="/images/icons/stjerne_sortiment.svg" alt="Drikkevarer, plader, bøger, merch og mere">
+    <img class="bånd" src="/images/photos/baand-stickers.webp" alt="Kassettebånd, plakater og stickers">
+    <img class="bøger" src="/images/photos/boeger-plader.webp" alt="Bøger og plader">
+    <img class="kop" src="/images/icons/kop.png" alt="">
+    <img class="engel-pink" src="/images/icons/engel-pink.png" alt="">
 </div>
 
-<p>På Späti finder du et skiftende udvalg af drikkevarer, bøger, plader og merch fra lokale og uafhængige aktører.</p>
+<p>Hos os finder du lidt af hvert - fra kolde øl og snacks til bøger, plader og merch. Vi har en særlig kærlighed til det lokale, det uafhængige og det lidt anderledes. Kom og tag et kig!</p>
 
 <a href="https://vqpmpmbucptvmbziunou.supabase.co/storage/v1/object/public/menu/Menukort.pdf" id="menu-link"
-class="knap" target="_blank" rel="noopener noreferrer">Se vores aktuelle menukort →</a>
+    class="knap" target="_blank" rel="noopener noreferrer">Se vores aktuelle menukort →</a>
+
+
 </Layout>
 
 <style>
-    .sortiment {
-        position: relative;
-        max-width: 700px;
-        margin: 40px auto;
-        width: 90%;
-        transform: translateX(3%);
-    }
+.sortiment {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    justify-items: center;
+    padding: 0 20px;
+    gap: 10px;
+    margin-top: 20px;
+    position: relative;
+}
 
-    .sortiment_img {
-        width: 75%;
-        border: 2px solid var(--black);
-        transform: rotate(-6deg);
-    }
+.sortiment img {
+    width: 100%;
+}
 
-    .stjerne {
-        position: absolute;
-        width: 55%;
-        right: 2%;
-        top: 5%;
-        transform: rotate(25deg);
+.drikkevarer {
+    transform: rotate(-6deg) scale(1.25);
+    border: 2px solid var(--black);
+}
 
-    }
+.bånd {
+    transform: rotate(5deg);
+    border: 2px solid var(--black);
+}
 
-    p {
-        text-align: center;
-        max-width: 600px;
-        margin: 30px auto;
-    }
+.bøger {
+    transform: rotate(-7deg);
+    border: 2px solid var(--black);
 
-    .knap {
-        display: block;
-        width: fit-content;
-        margin: 30px auto 60px;
-        text-align: center;
-    }
+}
+
+.stjerne {
+    transform: rotate(15deg) scale(1.15);
+}
+
+p {
+    text-align: center;
+    max-width: 600px;
+    margin: 30px auto;
+}
+
+.knap {
+    display: block;
+    width: fit-content;
+    margin: 30px auto 60px;
+    text-align: center;
+}
+
+.sortiment .kop {
+    position: absolute;
+    width: 75px;
+    right: 0;
+    bottom: -10px;
+    transform: rotate(20deg);
+    z-index: 2;
+}
+
+.sortiment .engel-pink {
+    position: absolute;
+    width: 100px;
+    left: 10px;
+    top: 30%;
+    z-index: 2;
+}
+
 
 @media (min-width: 800px) {
-    .sortiment {
-        max-width: 700px;
-        margin: 60px auto;
-    }
+    
+.sortiment {
+    max-width: 800px;
+    margin: 60px auto;
+    gap: 20px;
+}
 
-    p {
-        max-width: 650px;
-    }
+p {
+    max-width: 750px;
+}
 
-    .knap {
-        margin: 40px auto 80px;
-    }
+.knap {
+    margin: 40px auto 80px;
+}
 
-    .stjerne {
-        right: -5%;
-        top: -13;
-        width: 62%;
-    }
+.sortiment .kop {
+    width: 130px;
+    right: -30px;
+    bottom: -15px;
+}
+
+.sortiment .engel-pink {
+    width: 150px;
+    left: 20px;
+}
+
 }
 </style>
 

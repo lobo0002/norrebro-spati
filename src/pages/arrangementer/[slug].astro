@@ -36,8 +36,8 @@ const formattedDate = new Date(event.date).toLocaleDateString("da-DK", {
     <a href="/arrangementer" class="knap tilbage">← Alle arrangementer</a>
     <section class="grid_1-1">
         <div class="event_billede" data-date={event.date}>
-        <img src={event.image} alt={event.title}>
-        <span class="afholdt" hidden>Afholdt</span>
+            <img src={event.image} alt={event.title}>
+            <span class="afholdt" hidden>Afholdt</span>
         </div>
 
         <div>
@@ -49,11 +49,10 @@ const formattedDate = new Date(event.date).toLocaleDateString("da-DK", {
             </strong>
             <p class="event_description">{event.description}</p>
             {event.ticket_url && (
-                <a href={event.ticket_url} class="knap" target="_blank" rel="noopener noreferrer">
-                    Køb billet
-                 </a>
-            )}
+            <a href={event.ticket_url} class="knap" target="_blank" rel="noopener noreferrer">Køb billet</a>
+                )}
         </div>
+        
     </section>
     </div>
 </Layout>
@@ -74,7 +73,6 @@ const formattedDate = new Date(event.date).toLocaleDateString("da-DK", {
         border: 2px solid var(--black);
     }
     
-
     .event_description {
         white-space: pre-line;
         margin-top: 10px;
@@ -113,6 +111,20 @@ const formattedDate = new Date(event.date).toLocaleDateString("da-DK", {
     transform: rotate(5deg);
 }
 
+.billet {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.billet .engel {
+    width: 100px;
+    transform: rotate(-15deg) scale(1.15);
+    border: none;
+    margin: 30px;
+}
+
+
 @media (min-width: 800px) {
     h1 {
         font-size: 40px;
@@ -128,6 +140,11 @@ const formattedDate = new Date(event.date).toLocaleDateString("da-DK", {
     .event_container {
         margin-top: 50px;
     }
+
+    .billet .engel {
+    width: 150px;
+}
+
 }
 </style>
 

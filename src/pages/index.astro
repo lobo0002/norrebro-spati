@@ -19,8 +19,15 @@ const supaData = await supaRequest.json();
 <Layout title="Nørrebro Späti">
     <Hero/>
 
-	<p>Vi er kiosk, bar og kulturelt mødested med kolde øl, lokale udgivelser, livemusik, drag bingo og alt derimellem.
-	<br><br>Du kommer bare som du er!</p>
+
+	<div class="intro-tekst">
+		<img class="engel" src="/images/icons/engel-fløjte.png" alt="">
+
+		<p>Hey, vi er Späti!</p>
+		<p>Kiosk, bar, spillested. Lidt af det hele, faktisk.</p>
+		<p>Vi har taget et stykke af Berlin med til Nørrebro og fyldt det med gode drikkevarer, bøger, plader, musik og mennesker.</p>
+		<p>Kig forbi til en hurtig øl, eller bliv hængende hele aftenen. Du kommer bare, som du er!</p>
+	</div>
 
 	<section class="event_section">
 		<div class="event_header">
@@ -47,6 +54,7 @@ const supaData = await supaRequest.json();
 <style>
 	p {
 		text-align: center;
+		margin: 10px;
 	}
 
 	.event_section {
@@ -65,6 +73,20 @@ const supaData = await supaRequest.json();
 	h2 {
 		font-size: 22px;
 		margin-bottom: 0;
+	}
+
+	.intro-tekst {
+		position: relative;
+		max-width: 650px;
+		margin: 0 auto;
+		padding-top: 20px;
+	}
+
+	.engel {
+		display: block;
+		width: 100px;
+		margin: 0 auto 20px;
+		transform: rotate(-15deg);
 	}
 
 @media (min-width: 800px) {
@@ -86,8 +108,11 @@ const supaData = await supaRequest.json();
 		margin: 0;
 	}
 
-	p {
-		margin-top: 20px;
-	}
+	.engel {
+		position: absolute;
+		width: 170px;
+		left: -180px;
+		top: 10px;
+}
 }
 </style>
