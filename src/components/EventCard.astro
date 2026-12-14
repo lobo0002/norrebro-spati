@@ -1,5 +1,7 @@
 ---
-const { title, date, time, price, image, category, slug } = Astro.props;
+const { title, date, time, price, image, category, slug, heading = "h3" } = Astro.props;
+
+const Heading = heading;
 
 const formattedDate = new Date(date).toLocaleDateString("da-DK", {
     day: "numeric",
@@ -9,11 +11,11 @@ const formattedDate = new Date(date).toLocaleDateString("da-DK", {
 
 <article data-category={category} data-date={date}>
     <a href={`/arrangementer/${slug}`}>
-    <h3>{title}</h3>
+    <Heading>{title}</Heading>
     <p>{formattedDate} {time && `kl. ${time}`}</p>
     <p>{price}</p>
     <div class="event_image">
-        <img src={image} alt={title}>
+        <img src={image} alt={title} loading="lazy">
         <span class="afholdt" hidden>Afholdt</span>
     </div>
     </a>
@@ -47,7 +49,7 @@ img {
     border: 2px solid var(--black);
 }
 
-h3 {
+h2, h3 {
     font-size: 17px;
     margin: 0;
 }
@@ -61,7 +63,7 @@ a {
     display: block;
     color: var(--black);
     text-decoration: none;
-    padding: 20;
+    padding: 20px;
     height: 100%;
 }
 
@@ -84,10 +86,6 @@ a {
 }
 
 @media (min-width: 800px) {
-    h3 {
-        font-size: 17px;
-    }
-
     a {
         font-size: 20px;
     }

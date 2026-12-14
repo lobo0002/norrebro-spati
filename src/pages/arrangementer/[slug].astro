@@ -30,7 +30,9 @@ const formattedDate = new Date(event.date).toLocaleDateString("da-DK", {
 });
 ---
 
-<Layout title={`${event.title} | Nørrebro Späti`}>
+<Layout 
+title={`${event.title} | Nørrebro Späti`}
+description={`Læs mere om ${event.title} på Nørrebro Späti, og find information om dato, tidspunkt og pris.`}>
 
     <div class="event_container">
     <a href="/arrangementer" class="knap tilbage">← Alle arrangementer</a>

@@ -3,14 +3,16 @@ import Layout from "../layout/Layout.astro"
 ---
 
 
-<Layout title="Sortiment | Nørrebro Späti">
+<Layout 
+title="Sortiment | Nørrebro Späti"
+description="Gå på opdagelse i Spätis udvalg af drikkevarer, snacks, bøger, plader og merch fra lokale og uafhængige aktører.">
 <h1>Sortiment på Späti</h1>
 
 <div class="sortiment">
-    <img class="drikkevarer" src="/images/photos/drikkevarer.webp" alt="Spätis udvalg af drikkevarer">
+    <img class="drikkevarer" src="/images/photos/drikkevarer.webp" alt="Spätis udvalg af drikkevarer" width="1000" height="700">
     <img class="stjerne" src="/images/icons/stjerne_sortiment.svg" alt="Drikkevarer, plader, bøger, merch og mere">
-    <img class="bånd" src="/images/photos/baand-stickers.webp" alt="Kassettebånd, plakater og stickers">
-    <img class="bøger" src="/images/photos/boeger-plader.webp" alt="Bøger og plader">
+    <img class="bånd" src="/images/photos/baand-stickers.webp" alt="Kassettebånd, plakater og stickers" width="1000" height="1333">
+    <img class="bøger" src="/images/photos/boeger-plader.webp" alt="Bøger og plader" width="1000" height="1218">
     <img class="kop" src="/images/icons/kop.png" alt="">
     <img class="engel-pink" src="/images/icons/engel-pink.png" alt="">
 </div>
@@ -37,6 +39,7 @@ import Layout from "../layout/Layout.astro"
 
 .sortiment img {
     width: 100%;
+    height: auto;
 }
 
 .drikkevarer {

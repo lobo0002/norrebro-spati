@@ -1,9 +1,9 @@
 ---
-const { image, alt, class: className, caption } = Astro.props;
+const { image, alt, class: className, caption, width, height, loading ="lazy" } = Astro.props;
 ---
 
 <div class={`foto ${className}`}>
-    <img src={image} alt={alt}>
+    <img src={image} alt={alt} width={width} height={height} loading{loading}>
     <img class="tegnestift" src="/images/icons/tegnestift.svg" alt="">
     {caption && (
         <img class="håndskrevet_tekst" src={caption} alt="">
@@ -23,6 +23,7 @@ const { image, alt, class: className, caption } = Astro.props;
 
 .foto > img:first-child {
     width: 100%;
+    height: auto;
     display: block;
 }
 

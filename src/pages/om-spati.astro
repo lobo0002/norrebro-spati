@@ -4,7 +4,9 @@ import Polaroid from "../components/Polaroid.astro"
 import Box from "../components/Box.astro"
 ---
 
-<Layout title="Om Späti | Nørrebro Späti">
+<Layout 
+title="Om Späti | Nørrebro Späti"
+description="Lær Nørrebro Späti at kende - en Berlin-inspireret kiosk, bar og kulturelt mødested med fokus på lokale fællesskaber.">
     <h1>Hvad er Späti?</h1>
 
 
@@ -16,6 +18,9 @@ import Box from "../components/Box.astro"
             alt="Spätis flag"
             class="flag"
             caption="/images/icons/haandskrevet_tekst.svg"
+            width={336}
+            height={387}
+            loading="eager"
             />
 
             <Box
@@ -28,12 +33,16 @@ import Box from "../components/Box.astro"
             image="/images/photos/butik.webp"
             alt="Indretningen på Späti"
             class="butik"
+             width={300}
+            height={368}
             />
 
             <Polaroid
             image="/images/photos/free_palestine.webp"
             alt="Free Palestine plakat"
             class="free-palestine"
+            width={184}
+            height={209}
             />
         </div>
 
@@ -48,18 +57,25 @@ import Box from "../components/Box.astro"
             image="/images/photos/cuties.webp"
             alt="Gæster på Nørrebro Späti"
             class="cuties"
+            width={211}
+        height={216}
+        loading="eager"
             />
 
             <Polaroid
             image="/images/photos/skilt.webp"
             alt="Skilt foran Späti"
             class="skilt"
+            width={267}
+            height={318}
             />
 
             <Polaroid
             image="/images/photos/no_rasicm.webp"
             alt="Antiracistisk plakat"
             class="no-racism"
+            width={239}
+            height={288}
             />
         </div>
 
@@ -68,6 +84,9 @@ import Box from "../components/Box.astro"
             image="/images/photos/engel_vindue.webp"
             alt="Illustration på vinduet"
             class="engel"
+            width={327}
+            height={343}
+            loading="eager"
             />
 
             <Box
@@ -81,12 +100,16 @@ import Box from "../components/Box.astro"
             image="/images/photos/neon.webp"
             alt="Spätis neonskilt"
             class="neon"
+            width={324}
+            height={264}
             />
 
            <Polaroid
             image="/images/photos/disk.webp"
             alt="Spätis disk"
             class="disk"
+            width={278}
+            height={328}
             />
         </div>
     </section>   

@@ -17,7 +17,9 @@ const supaData = await supaRequest.json();
 console.log("supaData", supaData);
 ---
 
-<Layout title="Arrangementer | Nørrebro Späti">
+<Layout 
+title="Arrangementer | Nørrebro Späti"
+description="Gå på opdagelse i arrangementer på Nørrebro Späti - fra livemusik og drag bingo til udgivelser og kulturelle oplevelser.">
 <h1>Arrangementer på Späti</h1>    
 
 <div class="filtre">
@@ -40,6 +42,7 @@ console.log("supaData", supaData);
     image={event.image}
     category={event.category}
     slug={event.slug}
+    heading="h2"
     />
   ))}
 </section>

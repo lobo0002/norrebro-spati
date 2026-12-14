@@ -3,13 +3,17 @@ import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 
-const { title = "Nørrebro Späti" } = Astro.props;
+const { 
+  title = "Nørrebro Späti",
+  description = "Nørrebro Späti er en lokal kiosk, bar og kulturelt mødested på Nørrebro med inspiration fra Berlin."
+} = Astro.props;
 ---
 
 <html lang="da">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content={description}>
     <meta name="generator" content={Astro.generator}>
     <meta name="robots" content="noindex, nofollow">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
