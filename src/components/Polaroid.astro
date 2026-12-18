@@ -3,7 +3,7 @@ const { image, alt, class: className, caption, width, height, loading ="lazy" } 
 ---
 
 <div class={`foto ${className}`}>
-    <img src={image} alt={alt} width={width} height={height} loading{loading}>
+    <img src={image} alt={alt} width={width} height={height} loading={loading}>
     <img class="tegnestift" src="/images/icons/tegnestift.svg" alt="">
     {caption && (
         <img class="håndskrevet_tekst" src={caption} alt="">
